@@ -117,7 +117,7 @@ Sem o cron: PIX vencido não devolve o estoque, lembretes não saem e eventos n�
    - Dados da loja: razão social, CNPJ, WhatsApp (aparece no topo, rodapé e botão de dúvidas), endereço, Instagram.
    - Pagamentos — Nixfy: chaves, segredo do webhook e o **POSTBACK_SECRET_KEY**. Na Nixfy, webhook para
      `https://daraizcosmeticos.com.br/webhooks/nixfy`.
-   - E-mails (Resend): chave + remetente `contato@daraizcosmeticos.com.br`.
+   - E-mails (Resend): chave + remetente `financeiro@daraizcosmeticos.com.br`.
    - Meta / Google / TikTok / UTMify: IDs e tokens da Raiz (nada vem preenchido).
 3. **Catálogo → Estoque**: ajuste o estoque real (o catálogo entra com **1000 unidades por produto** só como ponto de partida).
 4. **Catálogo → Produtos**: confira os preços (vieram da Evora; o PIX dá 10% a mais de desconto).
