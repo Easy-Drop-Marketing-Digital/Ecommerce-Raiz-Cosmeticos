@@ -5,6 +5,9 @@
 @section('canonical', $page->url())
 
 @section('content')
+@if ($page->slug === 'sobre-nos')
+    @include('store.pages.sobre-nos', ['page' => $page])
+@else
 <article class="page-content">
     <h1>{{ $page->title }}</h1>
 
@@ -22,4 +25,5 @@
 
     <div class="rte">{!! $page->renderedContent() !!}</div>
 </article>
+@endif
 @endsection

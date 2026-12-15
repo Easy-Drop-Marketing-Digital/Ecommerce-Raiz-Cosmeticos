@@ -121,7 +121,7 @@ class RaizStorefrontSeeder extends Seeder
                 'image' => $this->photo('loja-interna.jpg', 1800),
                 'eyebrow' => 'Sobre nós',
                 'about_text' => "A Raiz Cosméticos nasceu em Belo Horizonte para levar dermocosméticos e skincare originais a quem quer cuidar da pele com confiança.\n\nSelecionamos marcas reconhecidas, como Eucerin, Medicube, Celimax e Dr. Melaxin, e acompanhamos cada pedido de perto, da separação à entrega.\n\nNa loja ou no site, o atendimento é o mesmo: próximo, sincero e feito por quem entende de beleza.",
-                'about_button' => 'Fale com a gente', 'about_link' => '/policies/contact-information',
+                'about_button' => 'Conhecer mais', 'about_link' => '/pages/sobre-nos',
             ]],
             ['benefits', null, []],
         ];
