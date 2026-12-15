@@ -32,7 +32,7 @@ return [
                 'store.legal_name' => ['label' => 'Razão social', 'default' => 'DA RAIZ COSMETICOS'],
                 'store.cnpj' => ['label' => 'CNPJ', 'default' => '08.038.966/0001-20', 'help' => 'Exibido no rodapé e nas políticas — recomendado para aprovação no Google Merchant e Meta.'],
                 'store.email' => ['label' => 'E-mail de atendimento', 'default' => 'financeiro@daraizcosmeticos.com.br'],
-                'store.whatsapp' => ['label' => 'WhatsApp de atendimento', 'default' => ''],
+                'store.whatsapp' => ['label' => 'WhatsApp de atendimento', 'default' => '(31) 99875-7726'],
                 'store.address' => ['label' => 'Endereço administrativo', 'default' => '', 'help' => 'Aparece no rodapé e nas políticas. Vazio = linha oculta.'],
                 'store.city_forum' => ['label' => 'Comarca (foro)', 'default' => 'Belo Horizonte - MG', 'help' => 'Cidade - UF do foro nos Termos de Uso. Vazio = vale o foro do domicílio da cliente.'],
                 'store.hours' => ['label' => 'Horário de atendimento', 'default' => 'Segunda a sexta-feira, das 9h às 18h (exceto feriados nacionais)'],
