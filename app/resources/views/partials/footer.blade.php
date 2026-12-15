@@ -51,11 +51,31 @@
             </div>
         </div>
 
+        @php $site = preg_replace('/^www\./', '', parse_url(config('app.url'), PHP_URL_HOST) ?: request()->getHost()); @endphp
         <div class="site-footer__mid">
-            @include('partials.payment-icons')
-            <div class="flex flex-wrap gap-2">
-                <span class="secure-seal"><x-ui-icon name="lock" /> Site seguro · SSL</span>
-                <span class="secure-seal"><x-ui-icon name="shield" /> Produtos originais</span>
+            <div class="site-footer__pay">
+                <h3>Formas de pagamento</h3>
+                @include('partials.payment-icons')
+            </div>
+
+            <div class="footer-seals">
+                <h3>Loja segura</h3>
+                <div class="footer-seals__row">
+                    <a class="footer-seal" href="https://transparencyreport.google.com/safe-browsing/search?url={{ $site }}&amp;hl=pt_BR" target="_blank" rel="noopener noreferrer">
+                        <img src="{{ asset('images/selos/google-safe-browsing.webp') }}" alt="Google Safe Browsing" width="140" height="40" loading="lazy">
+                    </a>
+                    <a class="footer-seal" href="https://safeweb.norton.com/report?url={{ $site }}" target="_blank" rel="noopener noreferrer">
+                        <img src="{{ asset('images/selos/norton-safe-web.webp') }}" alt="Norton Safe Web" width="123" height="28" loading="lazy">
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-ssl">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10.5 14v-3.5a5.5 5.5 0 0 1 11 0V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="21" r="1.8" fill="currentColor"/></svg>
+                <div>
+                    <strong>Compra segura</strong>
+                    <span>Site protegido por certificado SSL.</span>
+                </div>
             </div>
         </div>
     </div>
