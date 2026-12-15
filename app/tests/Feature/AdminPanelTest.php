@@ -63,7 +63,7 @@ class AdminPanelTest extends TestCase
             '/admin/products', '/admin/products/create', '/admin/products/'.$m['p']->id.'/edit',
             '/admin/categories', '/admin/categories/'.$m['cat']->id.'/edit',
             '/admin/estoque',
-            '/admin/reviews', '/admin/reviews/'.$m['r']->id.'/edit',
+            '/admin/avaliacoes-por-produto', '/admin/reviews?produto='.$m['p']->id, '/admin/reviews', '/admin/reviews/'.$m['r']->id.'/edit',
             '/admin/discounts', '/admin/discounts/create', '/admin/discounts/'.$m['d']->id.'/edit',
             '/admin/banners', '/admin/home-sections',
             '/admin/menus', '/admin/menus/'.$menu->id.'/edit',

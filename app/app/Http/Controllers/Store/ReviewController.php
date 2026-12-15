@@ -16,6 +16,7 @@ class ReviewController extends Controller
     public function index(Request $request, string $slug)
     {
         $product = Product::active()->where('slug', $slug)->firstOrFail();
+        abort_unless($product->showsReviews(), 404);
         $rating = (int) $request->query('nota');
 
         $page = Review::approved()->where('product_id', $product->id)

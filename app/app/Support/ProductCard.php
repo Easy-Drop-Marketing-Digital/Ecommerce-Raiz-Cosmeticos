@@ -56,7 +56,7 @@ class ProductCard
             'off' => discount_percent($price, $compare),
             'installments' => $inst['n'] > 1 ? $inst : null,
             'single_variant_id' => (int) ($p->variants_count ?? 0) === 1 ? $p->variants()->value('id') : null,
-            'rating' => $p->rating_count > 0 ? ['avg' => (float) $p->rating_avg, 'count' => (int) $p->rating_count] : null,
+            'rating' => $p->rating_count > 0 && $p->showsReviews() ? ['avg' => (float) $p->rating_avg, 'count' => (int) $p->rating_count] : null,
             'sold_out' => $p->track_stock && ! $p->allow_backorder && (int) ($p->stock_total ?? 1) <= 0,
         ];
     }

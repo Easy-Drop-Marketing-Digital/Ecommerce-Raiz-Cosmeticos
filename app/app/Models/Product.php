@@ -29,6 +29,7 @@ class Product extends Model
         'tags' => 'array',
         'specs' => 'array',
         'sales_page' => 'array',
+        'reviews_enabled' => 'boolean',
         'track_stock' => 'boolean',
         'allow_backorder' => 'boolean',
         'published_at' => 'datetime',
@@ -62,4 +63,15 @@ class Product extends Model
     }
 
     public function totalStock(): int { return (int) $this->variants()->sum('stock'); }
+
+    /** Avaliações aparecem no site? (chave geral em Configurações + chave do próprio produto) */
+    public static function reviewsOnSite(): bool
+    {
+        return (bool) (int) setting('reviews.enabled', 1);
+    }
+
+    public function showsReviews(): bool
+    {
+        return self::reviewsOnSite() && $this->reviews_enabled !== false;
+    }
 }

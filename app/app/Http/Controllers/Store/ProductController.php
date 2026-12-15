@@ -47,16 +47,18 @@ class ProductController extends Controller
         }
 
         // Avaliações: resumo (média + distribuição) e primeira página já no HTML (SEO e carregamento rápido)
+        // Desligadas (na loja toda ou neste produto): nada de estrelas, lista ou dados para o Google
+        $showReviews = $product->showsReviews();
         $dist = \App\Models\Review::approved()->where('product_id', $product->id)
             ->selectRaw('rating, COUNT(*) as n')->groupBy('rating')->pluck('n', 'rating');
         $firstReviews = \App\Models\Review::approved()->where('product_id', $product->id)
             ->orderByDesc('featured')->orderByDesc('created_at')->limit(6)->get();
         $reviews = [
-            'avg' => (float) $product->rating_avg,
-            'count' => (int) $product->rating_count,
+            'avg' => $showReviews ? (float) $product->rating_avg : 0.0,
+            'count' => $showReviews ? (int) $product->rating_count : 0,
             'dist' => collect([5, 4, 3, 2, 1])->mapWithKeys(fn ($s) => [$s => (int) ($dist[$s] ?? 0)])->all(),
-            'items' => $firstReviews->map(fn ($r) => ReviewController::present($r))->all(),
-            'next' => $product->rating_count > 6 ? 2 : null,
+            'items' => $showReviews ? $firstReviews->map(fn ($r) => ReviewController::present($r))->all() : [],
+            'next' => $showReviews && $product->rating_count > 6 ? 2 : null,
             'page' => 1,
             'last' => max(1, (int) ceil($product->rating_count / 6)),
             'url' => route('reviews.index', $product->slug),

@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -32,9 +33,11 @@ class ReviewResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedStar;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Catálogo';
+    protected static string|UnitEnum|null $navigationGroup = 'Avaliações';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 1;
+
+    protected static ?string $navigationLabel = 'Todas as avaliações';
 
     protected static ?string $modelLabel = 'avaliação';
 
@@ -95,7 +98,8 @@ class ReviewResource extends Resource
                 SelectFilter::make('status')->label('Situação')->options(Review::STATUSES),
                 SelectFilter::make('rating')->label('Nota')->options([5 => '5 estrelas', 4 => '4 estrelas', 3 => '3 estrelas', 2 => '2 estrelas', 1 => '1 estrela'])->multiple(),
                 SelectFilter::make('source')->label('Origem')->options(['import' => 'Loja antiga', 'customer' => 'Cliente', 'admin' => 'Admin']),
-                SelectFilter::make('product_id')->label('Produto')->relationship('product', 'title')->searchable(),
+                SelectFilter::make('product_id')->label('Produto')->relationship('product', 'title')->searchable()
+                    ->default(fn () => request()->integer('produto') ?: null),
                 TernaryFilter::make('verified')->label('Compra verificada'),
             ])
             ->recordActions([
@@ -105,12 +109,14 @@ class ReviewResource extends Resource
                     ->visible(fn (Review $r) => $r->status === 'approved')->action(fn (Review $r) => $r->update(['status' => 'hidden'])),
                 EditAction::make()->label('Editar / responder')
                     ->mutateDataUsing(fn (array $data, Review $record) => $data + (filled($data['reply'] ?? null) && $data['reply'] !== $record->reply ? ['replied_at' => now()] : [])),
+                DeleteAction::make()->label('Apagar')
+                    ->modalHeading('Apagar esta avaliação?')->modalDescription('Ela some do site e do painel. Não dá para desfazer.'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     BulkAction::make('publicar')->label('Publicar')->icon(Heroicon::OutlinedCheck)->action($set('approved')),
                     BulkAction::make('ocultar')->label('Ocultar')->icon(Heroicon::OutlinedEyeSlash)->action($set('hidden')),
-                    DeleteBulkAction::make()->label('Excluir'),
+                    DeleteBulkAction::make()->label('Apagar selecionadas'),
                 ]),
             ])
             ->headerActions([CreateAction::make()->label('Nova avaliação')->mutateDataUsing(fn (array $data) => $data + ['source' => 'admin'])]);

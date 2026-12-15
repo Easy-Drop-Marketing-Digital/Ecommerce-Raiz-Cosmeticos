@@ -96,6 +96,7 @@ return [
             'description' => 'Moderação e exibição das estrelas na vitrine.',
             'check' => [],
             'fields' => [
+                'reviews.enabled' => ['label' => 'Mostrar avaliações na loja', 'default' => '1', 'type' => 'boolean', 'help' => 'Desligado: nenhuma avaliação aparece no site (elas continuam guardadas no painel).'],
                 'reviews.auto_approve_min' => [
                     'label' => 'Publicar automaticamente avaliações de compradoras a partir de',
                     'default' => '0',

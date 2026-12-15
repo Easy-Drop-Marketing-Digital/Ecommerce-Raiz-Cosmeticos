@@ -61,6 +61,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 NavigationGroup::make('Vendas'),
                 NavigationGroup::make('Catálogo'),
+                NavigationGroup::make('Avaliações'),
                 NavigationGroup::make('Marketing'),
                 NavigationGroup::make('Loja online'),
                 NavigationGroup::make('Configurações')->collapsed(),
