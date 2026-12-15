@@ -27,6 +27,9 @@ class EmailPreview
                 'threshold' => (int) setting('stock.low_threshold', 10),
             ],
             $template === 'admin_card_blocked' => ['order' => $this->order($template), 'score' => 60, 'flags' => ['customer_tried_3_other_cards', 'holder_name_mismatch']],
+            $template === 'admin_contact' => ['msg' => \App\Models\ContactMessage::latest('id')->first() ?? new \App\Models\ContactMessage([
+                'name' => 'Cliente Teste', 'email' => $to, 'phone' => '(31) 99999-0000', 'message' => 'Mensagem de exemplo enviada pelo formulário de contato.',
+            ])],
             default => ['order' => $this->order($template)],
         };
     }

@@ -23,6 +23,10 @@
         </form>
     @endif
 
+    @if ($page->slug === 'contact-information')
+        @include('store.partials.contact-form')
+    @endif
+
     <div class="rte">{!! $page->renderedContent() !!}</div>
 </article>
 @endif

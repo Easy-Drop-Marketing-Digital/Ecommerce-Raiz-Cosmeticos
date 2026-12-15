@@ -68,7 +68,7 @@ class AdminPanelTest extends TestCase
             '/admin/banners', '/admin/home-sections',
             '/admin/menus', '/admin/menus/'.$menu->id.'/edit',
             '/admin/pages', '/admin/pages/'.$page->id.'/edit',
-            '/admin/shipping-methods', '/admin/users', '/admin/configuracoes', '/admin/email-logs', '/admin/redirects', '/admin/saude', '/admin/profile',
+            '/admin/shipping-methods', '/admin/users', '/admin/configuracoes', '/admin/email-logs', '/admin/contact-messages', '/admin/redirects', '/admin/saude', '/admin/profile',
         ];
 
         $failures = [];

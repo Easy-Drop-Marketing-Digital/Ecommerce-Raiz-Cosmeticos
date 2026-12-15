@@ -20,6 +20,8 @@
 <h2>Acompanhe seu pedido</h2>
 <p>Consulte o status e o rastreio a qualquer momento na página <a href="/pages/rastrear-pedido">Rastrear Pedido</a>.</p>
 
-<h2>Endereço administrativo</h2>
-<x-if key="store.address"><p>[[store.address]]</p></x-if>
-<p><small>Este endereço é exclusivamente administrativo e não realiza atendimento presencial nem recebimento de devoluções sem agendamento prévio.</small></p>
+<x-if key="store.address">
+<h2>Nosso endereço</h2>
+<p><strong>[[store.address]]</strong></p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Obi%2C+96+-+Betânia%2C+Belo+Horizonte+-+MG%2C+30590-330" target="_blank" rel="noopener">Ver no mapa</a></p>
+</x-if>

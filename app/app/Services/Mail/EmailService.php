@@ -36,6 +36,7 @@ class EmailService
         'admin_new_order' => 'Interno: novo pedido pago',
         'admin_low_stock' => 'Interno: estoque baixo',
         'admin_card_blocked' => 'Interno: cartão bloqueado (antifraude)',
+        'admin_contact' => 'Interno: mensagem do formulário de contato',
     ];
 
     /** Templates de marketing levam link de descadastro e respeitam o descadastro */

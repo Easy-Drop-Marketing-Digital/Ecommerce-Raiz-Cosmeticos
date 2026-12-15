@@ -68,6 +68,7 @@ Route::post('/checkout', [CheckoutController::class, 'place'])->middleware('thro
 Route::get('/pedido/{token}', [OrderStatusController::class, 'show'])->whereUuid('token')->name('order.status');
 Route::get('/pedido/{token}/status', [OrderStatusController::class, 'status'])->whereUuid('token')->middleware('throttle:60,1')->name('order.status.json');
 Route::post('/pedido/{token}/pagar', [OrderStatusController::class, 'retry'])->whereUuid('token')->middleware('throttle:checkout')->name('order.retry');
+Route::post('/contato', [\App\Http\Controllers\Store\ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.send');
 Route::post('/rastrear', [OrderStatusController::class, 'track'])->middleware('throttle:20,1')->name('order.track');
 
 // Minha conta

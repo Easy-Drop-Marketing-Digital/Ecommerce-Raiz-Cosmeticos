@@ -33,7 +33,7 @@ return [
                 'store.cnpj' => ['label' => 'CNPJ', 'default' => '08.038.966/0001-20', 'help' => 'Exibido no rodapé e nas políticas — recomendado para aprovação no Google Merchant e Meta.'],
                 'store.email' => ['label' => 'E-mail de atendimento', 'default' => 'financeiro@daraizcosmeticos.com.br'],
                 'store.whatsapp' => ['label' => 'WhatsApp de atendimento', 'default' => '(31) 99875-7726'],
-                'store.address' => ['label' => 'Endereço administrativo', 'default' => '', 'help' => 'Aparece no rodapé e nas políticas. Vazio = linha oculta.'],
+                'store.address' => ['label' => 'Endereço da loja', 'default' => 'Rua Obi, 96 – Betânia, Belo Horizonte – MG, CEP 30590-330', 'help' => 'Aparece no rodapé e nas políticas. Vazio = linha oculta.'],
                 'store.city_forum' => ['label' => 'Comarca (foro)', 'default' => 'Belo Horizonte - MG', 'help' => 'Cidade - UF do foro nos Termos de Uso. Vazio = vale o foro do domicílio da cliente.'],
                 'store.hours' => ['label' => 'Horário de atendimento', 'default' => 'Segunda a sexta-feira, das 9h às 18h (exceto feriados nacionais)'],
                 'store.response_time' => ['label' => 'Tempo de resposta', 'default' => 'até 1 dia útil'],
