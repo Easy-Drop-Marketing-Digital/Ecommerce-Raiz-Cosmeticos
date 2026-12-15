@@ -407,5 +407,50 @@ Alpine.data('reviewsList', (cfg) => ({
     filter(star) { this.rating = star; this.load(1, true); },
 }));
 
+/* Avaliações na página do produto: 6 por página, com números de página (como na Evora) */
+Alpine.data('reviewsPages', (cfg) => ({
+    items: cfg.items,
+    page: cfg.page || 1,
+    last: cfg.last || 1,
+    total: cfg.count,
+    rating: null,
+    loading: false,
+
+    get pages() {
+        const from = Math.max(1, Math.min(this.page - 4, this.last - 8));
+        return Array.from({ length: Math.min(9, this.last) }, (_, i) => from + i);
+    },
+    get range() {
+        if (!this.total) return '';
+        const a = (this.page - 1) * 6 + 1;
+        return `${a} Para ${Math.min(this.total, a + this.items.length - 1)} De ${this.total}`;
+    },
+
+    async go(p) {
+        if (p < 1 || p > this.last || this.loading) return;
+        this.loading = true;
+        const params = new URLSearchParams({ page: p, por: 6 });
+        if (this.rating) params.set('nota', this.rating);
+        try {
+            const d = await fetch(`${cfg.url}?${params}`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
+            this.items = d.data;
+            this.page = d.page;
+            this.last = d.last;
+            this.total = d.total;
+            this.$el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } finally {
+            this.loading = false;
+        }
+    },
+    filter(star) { this.rating = star; this.page = 0; this.go(1); },
+}));
+
+/* "Você também pode gostar! | Recém visto" no fim da página do produto */
+Alpine.data('recentTabs', (current) => ({
+    tab: 'rel',
+    recent: [],
+    init() { this.recent = readRecent().filter((p) => p.url !== current); },
+}));
+
 window.Alpine = Alpine;
 Alpine.start();

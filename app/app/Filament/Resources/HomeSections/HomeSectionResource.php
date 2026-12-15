@@ -51,6 +51,7 @@ class HomeSectionResource extends Resource
         'product_list' => 'Vitrine de produtos de uma coleção',
         'benefits' => 'Faixa de benefícios (frete, PIX, parcelas, retirada)',
         'brand_list' => 'Compre por marca (cartões das marcas)',
+        'about' => 'Sobre nós (foto da loja + texto)',
     ];
 
     public static function form(Schema $schema): Schema
@@ -87,6 +88,18 @@ class HomeSectionResource extends Resource
                 ->visible(fn (Get $get) => $get('type') === 'hero'),
             TextInput::make('settings.link')->label('Link do botão')->placeholder('/collections/mais-vendidos')
                 ->visible(fn (Get $get) => $get('type') === 'hero'),
+            // Sobre nós: foto da loja + texto
+            ImageField::make('settings.image', 'Foto (horizontal, ideal 1800×800)', 'home', 1800)
+                ->visible(fn (Get $get) => $get('type') === 'about')->required(fn (Get $get) => $get('type') === 'about'),
+            TextInput::make('settings.eyebrow')->label('Texto pequeno acima do título')->placeholder('SOBRE NÓS')
+                ->visible(fn (Get $get) => $get('type') === 'about'),
+            Textarea::make('settings.about_text')->label('Texto (deixe uma linha em branco entre os parágrafos)')->rows(6)->columnSpanFull()
+                ->visible(fn (Get $get) => $get('type') === 'about')->required(fn (Get $get) => $get('type') === 'about'),
+            TextInput::make('settings.about_button')->label('Texto do botão (opcional)')->placeholder('FALE COM A GENTE')
+                ->visible(fn (Get $get) => $get('type') === 'about'),
+            TextInput::make('settings.about_link')->label('Link do botão')->placeholder('/policies/contact-information')
+                ->visible(fn (Get $get) => $get('type') === 'about'),
+
             Select::make('settings.align')->label('Posição do texto')->options(['left' => 'Embaixo, à esquerda', 'center' => 'Centralizado'])->default('left')
                 ->visible(fn (Get $get) => $get('type') === 'hero'),
 
@@ -139,6 +152,7 @@ class HomeSectionResource extends Resource
                         'image_tiles' => collect($s['tiles'] ?? [])->pluck('title')->filter()->implode(' · '),
                         'marquee' => str_replace("\n", ' · ', trim((string) ($s['phrases'] ?? ''))),
                         'text_row' => collect($s['items'] ?? [])->pluck('title')->implode(' · '),
+                        'about' => $r->title ?: 'Sobre nós',
                         default => '—',
                     };
                 })->wrap(),

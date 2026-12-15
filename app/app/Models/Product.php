@@ -28,6 +28,7 @@ class Product extends Model
     protected $casts = [
         'tags' => 'array',
         'specs' => 'array',
+        'sales_page' => 'array',
         'track_stock' => 'boolean',
         'allow_backorder' => 'boolean',
         'published_at' => 'datetime',

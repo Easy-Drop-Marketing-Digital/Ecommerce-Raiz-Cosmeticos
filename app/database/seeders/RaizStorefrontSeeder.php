@@ -117,6 +117,12 @@ class RaizStorefrontSeeder extends Seeder
                     'text' => 'Tecnologia e ativos poderosos para transformar sua rotina de cuidados.', 'button' => 'Conhecer Medicube', 'link' => $url('medicube')],
             ]]],
             ['product_list', 'Dr. Melaxin', ['category_id' => $id('dr-melaxin'), 'limit' => 12, 'view_all_label' => 'Ver todos']],
+            ['about', 'Conheça a Raiz Cosméticos', [
+                'image' => $this->photo('loja-interna.jpg', 1800),
+                'eyebrow' => 'Sobre nós',
+                'about_text' => "A Raiz Cosméticos nasceu em Belo Horizonte para levar dermocosméticos e skincare originais a quem quer cuidar da pele com confiança.\n\nSelecionamos marcas reconhecidas, como Eucerin, Medicube, Celimax e Dr. Melaxin, e acompanhamos cada pedido de perto, da separação à entrega.\n\nNa loja ou no site, o atendimento é o mesmo: próximo, sincero e feito por quem entende de beleza.",
+                'about_button' => 'Fale com a gente', 'about_link' => '/policies/contact-information',
+            ]],
             ['benefits', null, []],
         ];
         HomeSection::query()->delete();

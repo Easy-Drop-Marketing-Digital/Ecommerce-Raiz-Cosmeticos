@@ -14,24 +14,11 @@
         @if ($isKit)<span class="badge-kit">Kit</span>@endif
     </a>
     <div class="card__info">
-        @if ($p['brand'] ?? null)<span class="card__brand">{{ $p['brand'] }}</span>@endif
+        {{-- Igual à Evora: só o nome e, embaixo, preço + preço cheio riscado --}}
         <a href="{{ $p['url'] }}"><h3 class="card__title">{{ $p['title'] }}</h3></a>
-        @if (($p['rating'] ?? null) && setting('reviews.show_on_cards', 1))
-            <div class="card__rating"><x-stars :value="$p['rating']['avg']" :size="12" /> <span>({{ $p['rating']['count'] }})</span></div>
-        @endif
-        <div class="card__price">
-            @if ($p['compare'])<s class="compare">{{ money($p['compare']) }}</s>@endif
-            @if ($p['pix_price'] ?? null)
-                <span class="card__pix">{{ money($p['pix_price']) }}<small><x-ui-icon name="pix" class="card__pix-icon" />no PIX</small></span>
-                @if ($p['installments'])
-                    <span class="price">ou <b>{{ $p['installments']['n'] }}x de {{ money($p['installments']['value']) }}</b>{{ $p['installments']['interest'] ? '' : ' sem juros' }}</span>
-                @else
-                    <span class="price">ou {{ money($p['price']) }} no cartão</span>
-                @endif
-            @else
-                <span class="card__pix">{{ money($p['price']) }}</span>
-                @if ($p['installments'])<p class="card__installments">em até {{ $p['installments']['n'] }}x de <b>{{ money($p['installments']['value']) }}</b></p>@endif
-            @endif
+        <div class="card__price card__price--ev">
+            <span class="card__now">{{ money($p['price']) }}</span>
+            @if ($p['compare'])<s class="card__was">{{ money($p['compare']) }}</s>@endif
         </div>
         <div class="card__buy">
             @if ($p['sold_out'])

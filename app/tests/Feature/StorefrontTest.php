@@ -39,7 +39,7 @@ class StorefrontTest extends TestCase
         $res->assertOk()
             ->assertSee('Vestido Teste Rendado')
             ->assertSee('R$ 129,90')
-            ->assertSee('-35%')
+            ->assertSee('35% OFF')
             ->assertSee('no PIX')
             ->assertSee('sem juros')
             ->assertSee('"@type":"Product"', false)

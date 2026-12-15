@@ -22,12 +22,14 @@ class ReviewController extends Controller
             ->when($rating >= 1 && $rating <= 5, fn ($q) => $q->where('rating', $rating))
             ->when($request->boolean('fotos'), fn ($q) => $q->whereNotNull('media'))
             ->orderByDesc('featured')->orderByDesc('created_at')
-            ->paginate(8);
+            ->paginate(min(12, max(1, (int) $request->query('por', 8))));
 
         return response()->json([
             'data' => collect($page->items())->map(fn (Review $r) => self::present($r))->all(),
             'next' => $page->hasMorePages() ? $page->currentPage() + 1 : null,
             'total' => $page->total(),
+            'page' => $page->currentPage(),
+            'last' => $page->lastPage(),
         ]);
     }
 
@@ -93,10 +95,12 @@ class ReviewController extends Controller
             'rating' => $r->rating,
             'title' => $r->title,
             'body' => $r->body,
-            'date' => $r->created_at?->format('d/m/Y'),
+            // importadas não têm a data real da avaliação: não mostra data
+            'date' => $r->source === 'import' ? null : $r->created_at?->format('d/m/Y'),
             // selo só para quem comprou NESTA loja (avaliações importadas nunca levam o selo)
             'verified' => $r->verified && $r->order_id !== null,
-            'images' => array_column($r->images(), 'url'),
+            'images' => array_map(fn ($u) => img_url($u, 900), array_column($r->images(), 'url')),
+            'thumbs' => array_map(fn ($u) => img_url($u, 400), array_column($r->images(), 'url')),
             'reply' => $r->reply,
         ];
     }

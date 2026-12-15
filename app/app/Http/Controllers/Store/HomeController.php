@@ -56,6 +56,12 @@ class HomeController extends Controller
             'marquee' => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($cfg['phrases'] ?? ''))))),
             'text_row' => collect($cfg['items'] ?? [])->filter(fn ($i) => ! empty($i['title']))
                 ->map(fn ($i) => ['title' => $i['title'], 'text' => $i['text'] ?? null])->values()->all(),
+            'about' => ! empty($cfg['image']) && ! empty($cfg['about_text']) ? [
+                'image' => img_url(is_array($cfg['image']) ? (array_values($cfg['image'])[0] ?? null) : $cfg['image'], 1200),
+                'eyebrow' => $cfg['eyebrow'] ?? null,
+                'paragraphs' => array_values(array_filter(array_map('trim', preg_split('/\R\s*\R/', (string) $cfg['about_text'])))),
+                'button' => $cfg['about_button'] ?? null, 'link' => $cfg['about_link'] ?? null,
+            ] : null,
             'product_list' => $this->productList($cfg),
             'benefits' => $this->benefits(),
             'brand_list' => Brand::active()->orderBy('position')->withCount(['products' => fn ($q) => $q->active()])->get()

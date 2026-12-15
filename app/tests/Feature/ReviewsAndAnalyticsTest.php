@@ -58,7 +58,7 @@ class ReviewsAndAnalyticsTest extends TestCase
         Review::create(['product_id' => $this->product->id, 'author' => 'Ana Paula Lima', 'rating' => 5, 'body' => 'Tecido maravilhoso', 'status' => 'approved', 'reply' => 'Obrigada!']);
 
         $this->get('/products/'.$this->product->slug)->assertOk()
-            ->assertSee('Avaliações de clientes')
+            ->assertSee('Opiniões dos Clientes')
             ->assertSee('"aggregateRating"', false)
             ->assertSee('Ana L.');
 

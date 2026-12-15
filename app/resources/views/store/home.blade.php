@@ -33,6 +33,9 @@
             @case('brand_list')
                 @include('store.sections.brand-list', ['brands' => $section['data'], 'title' => $section['title']])
                 @break
+            @case('about')
+                @include('store.sections.about', ['data' => $section['data'], 'title' => $section['title']])
+                @break
         @endswitch
     @endforeach
 @endsection

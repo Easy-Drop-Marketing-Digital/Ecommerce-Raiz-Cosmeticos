@@ -50,17 +50,30 @@ class ProductController extends Controller
         $dist = \App\Models\Review::approved()->where('product_id', $product->id)
             ->selectRaw('rating, COUNT(*) as n')->groupBy('rating')->pluck('n', 'rating');
         $firstReviews = \App\Models\Review::approved()->where('product_id', $product->id)
-            ->orderByDesc('featured')->orderByDesc('created_at')->limit(8)->get();
+            ->orderByDesc('featured')->orderByDesc('created_at')->limit(6)->get();
         $reviews = [
             'avg' => (float) $product->rating_avg,
             'count' => (int) $product->rating_count,
             'dist' => collect([5, 4, 3, 2, 1])->mapWithKeys(fn ($s) => [$s => (int) ($dist[$s] ?? 0)])->all(),
             'items' => $firstReviews->map(fn ($r) => ReviewController::present($r))->all(),
-            'next' => $product->rating_count > 8 ? 2 : null,
+            'next' => $product->rating_count > 6 ? 2 : null,
+            'page' => 1,
+            'last' => max(1, (int) ceil($product->rating_count / 6)),
             'url' => route('reviews.index', $product->slug),
         ];
 
+        // Página de vendas (igual à da Evora): "Complete seu ritual" com os produtos indicados
+        $salesPage = $product->sales_page ?? [];
+        $upsell = collect();
+        if (! empty($salesPage['upsell'])) {
+            $order = array_flip($salesPage['upsell']);
+            $upsell = ProductCard::scope(Product::query())->whereIn('slug', $salesPage['upsell'])->get()
+                ->sortBy(fn ($p) => $order[$p->slug] ?? 99)->values()->map(fn ($p) => ProductCard::make($p));
+        }
+
         return view('store.product', [
+            'salesPage' => $salesPage,
+            'upsell' => $upsell,
             'reviews' => $reviews,
             'product' => $product,
             'images' => $images->map(fn ($i) => [
