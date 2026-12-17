@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
  *   php artisan raiz:paginas-vendas            (lê database/data/paginas-vendas/*.json)
  *
  * Os JSON foram extraídos das páginas de produto da Evora (um por produto, nome = endereço do produto).
- * O comando baixa todas as imagens para a hospedagem (nenhuma fica na Shopify), troca "Evora" por "Raiz"
+ * O comando baixa todas as imagens para a hospedagem (nenhuma fica na Shopify), troca "Evora" por "Kaizen"
  * e grava em products.sales_page. Idempotente: pode rodar de novo.
  */
 class ImportSalesPages extends Command
@@ -23,7 +23,7 @@ class ImportSalesPages extends Command
 
     protected $description = 'Importa a página de vendas de cada produto (blocos, abas, selos) com as imagens na hospedagem';
 
-    private const TROCAS = ['Evora Cosmetics' => 'Raiz Cosméticos', 'EVORA' => 'RAIZ', 'Evora' => 'Raiz', 'evora' => 'raiz'];
+    private const TROCAS = ['Evora Cosmetics' => 'Kaizen Cosméticos', 'EVORA' => 'KAIZEN', 'Evora' => 'Kaizen', 'evora' => 'kaizen'];
 
     private int $baixadas = 0;
 

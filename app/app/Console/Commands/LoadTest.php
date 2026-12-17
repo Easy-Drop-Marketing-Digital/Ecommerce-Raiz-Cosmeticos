@@ -13,11 +13,11 @@ use Illuminate\Support\Facades\Http;
  * dispara visitas simultâneas em home, coleções e produtos e mostra visitas/segundo e tempo de resposta.
  * Só baixa o HTML (não roda JavaScript): não gera eventos no Meta nem visitas no relatório.
  *
- *   php artisan store:loadtest https://daraizcosmeticos.com.br --c=30 --seconds=60
+ *   php artisan store:loadtest https://kaizencosmeticos.com --c=30 --seconds=60
  */
 class LoadTest extends Command
 {
-    protected $signature = 'store:loadtest {url : Endereço da loja (ex.: https://daraizcosmeticos.com.br)} {--c=20 : Visitas simultâneas} {--seconds=30 : Duração}';
+    protected $signature = 'store:loadtest {url : Endereço da loja (ex.: https://kaizencosmeticos.com)} {--c=20 : Visitas simultâneas} {--seconds=30 : Duração}';
 
     protected $description = 'Mede quantas visitas por segundo a vitrine aguenta';
 

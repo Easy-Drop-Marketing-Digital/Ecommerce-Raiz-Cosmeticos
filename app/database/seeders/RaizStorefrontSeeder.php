@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Vitrine da Raiz Cosméticos no padrão da Evora: identidade (logo, favicon, imagem de compartilhamento),
+ * Vitrine da Kaizen Cosméticos no padrão da Evora: identidade (logo, favicon, imagem de compartilhamento),
  * seções da página inicial, menu principal com submenus, rodapé, frete e cupom de boas-vindas.
  *
  *   php artisan db:seed --class=RaizStorefrontSeeder
@@ -64,8 +64,8 @@ class RaizStorefrontSeeder extends Seeder
 
     private function identity(): void
     {
-        Setting::set('store.logo', $this->put('logo-raiz.png', 'marca/logo-raiz.png'));
-        Setting::set('store.logo_light', $this->put('logo-raiz-clara.png', 'marca/logo-raiz-clara.png'));
+        Setting::set('store.logo', $this->put('logo-kaizen.png', 'marca/logo-kaizen.png'));
+        Setting::set('store.logo_light', $this->put('logo-kaizen-clara.png', 'marca/logo-kaizen-clara.png'));
         Setting::set('store.share_image', $this->put('compartilhamento-1200x630.png', 'marca/compartilhamento-1200x630.png'));
         foreach (['favicon.ico', 'apple-touch-icon.png'] as $f) {
             copy($this->source()."/$f", public_path($f));
@@ -103,7 +103,7 @@ class RaizStorefrontSeeder extends Seeder
                 ['title' => 'Produtos originais', 'text' => 'Selecionamos produtos importados com qualidade e autenticidade garantidas.'],
                 ['title' => 'Foco em pele madura', 'text' => 'Cuidados desenvolvidos para firmeza, luminosidade e bem-estar da pele.'],
             ]]],
-            ['hero', 'Os dermocosméticos mais desejados da Raiz', [
+            ['hero', 'Os dermocosméticos mais desejados da Kaizen', [
                 'image_desktop' => $this->photo('hero-desejados.png', 1920),
                 'image_mobile' => $this->photo('hero-desejados-mobile.png', 828),
                 'text' => 'Conheça os produtos favoritos para firmeza, hidratação e glow saudável.',
@@ -117,10 +117,10 @@ class RaizStorefrontSeeder extends Seeder
                     'text' => 'Tecnologia e ativos poderosos para transformar sua rotina de cuidados.', 'button' => 'Conhecer Medicube', 'link' => $url('medicube')],
             ]]],
             ['product_list', 'Dr. Melaxin', ['category_id' => $id('dr-melaxin'), 'limit' => 12, 'view_all_label' => 'Ver todos']],
-            ['about', 'Conheça a Raiz Cosméticos', [
+            ['about', 'Conheça a Kaizen Cosméticos', [
                 'image' => $this->photo('loja-interna.jpg', 1800),
                 'eyebrow' => 'Sobre nós',
-                'about_text' => "A Raiz Cosméticos nasceu em Belo Horizonte para levar dermocosméticos e skincare originais a quem quer cuidar da pele com confiança.\n\nSelecionamos marcas reconhecidas, como Eucerin, Medicube, Celimax e Dr. Melaxin, e acompanhamos cada pedido de perto, da separação à entrega.\n\nNa loja ou no site, o atendimento é o mesmo: próximo, sincero e feito por quem entende de beleza.",
+                'about_text' => "A Kaizen Cosméticos nasceu em São Luís para levar dermocosméticos e skincare originais a quem quer cuidar da pele com confiança.\n\nSelecionamos marcas reconhecidas, como Eucerin, Medicube, Celimax e Dr. Melaxin, e acompanhamos cada pedido de perto, da separação à entrega.\n\nNa loja ou no site, o atendimento é o mesmo: próximo, sincero e feito por quem entende de beleza.",
                 'about_button' => 'Conhecer mais', 'about_link' => '/pages/sobre-nos',
             ]],
             ['benefits', null, []],
@@ -188,7 +188,7 @@ class RaizStorefrontSeeder extends Seeder
 
     private function coupon(): void
     {
-        Discount::updateOrCreate(['code' => 'RAIZ10'], [
+        Discount::updateOrCreate(['code' => 'KAIZEN10'], [
             'title' => 'Boas-vindas: 10% na primeira compra', 'type' => 'percentage', 'value' => 10, 'is_active' => true,
             'min_subtotal' => 9900, 'usage_limit_per_customer' => 1,
         ]);

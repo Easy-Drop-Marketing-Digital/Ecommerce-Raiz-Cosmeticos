@@ -13,7 +13,7 @@ export default defineConfig({
                     weights: [400, 500, 600, 700, 800, 900],
                 }),
                 // títulos e logotipo (itálico pesado, estilo esportivo)
-                // vitrine Raiz: texto em DM Sans, títulos em Bricolage Grotesque (como a Evora)
+                // vitrine Kaizen: texto em DM Sans, títulos em Bricolage Grotesque (como a Evora)
                 bunny('DM Sans', {
                     weights: [400, 500, 600, 700],
                 }),

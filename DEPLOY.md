@@ -1,6 +1,6 @@
-# Raiz Cosméticos — publicação na Hostinger, passo a passo
+# Kaizen Cosméticos — publicação na Hostinger, passo a passo
 
-Domínio usado neste guia: **daraizcosmeticos.com.br** (provisório). Se o domínio for outro, troque só no `.env` (passo 2)
+Domínio usado neste guia: **kaizencosmeticos.com** (provisório). Se o domínio for outro, troque só no `.env` (passo 2)
 e no caminho dos comandos. Tudo o que vai para o servidor sai em **dois pacotes** gerados neste computador.
 
 > **Lições do deploy da Aurea Santz (já resolvidas aqui):**
@@ -37,7 +37,7 @@ php artisan catalog:export
 Saem em `releases/`: `loja-AAAAMMDD-HHMM.zip` (código) e `catalogo-AAAAMMDD-HHMM.zip` (produtos, fotos, banners, marcas,
 páginas, frete, cupom). O catálogo **não** leva chaves, pedidos, clientes nem usuários.
 
-**Envie os dois .zip pelo Gerenciador de Arquivos da Hostinger** para a pasta `domains/daraizcosmeticos.com.br/`
+**Envie os dois .zip pelo Gerenciador de Arquivos da Hostinger** para a pasta `domains/kaizencosmeticos.com/`
 (é mais simples que `scp`).
 
 ## 2. Instalar (SSH — um comando por vez)
@@ -45,7 +45,7 @@ páginas, frete, cupom). O catálogo **não** leva chaves, pedidos, clientes nem
 Entre no servidor pelo terminal (o hPanel mostra o comando `ssh` pronto em Avançado → SSH). Depois:
 
 ```bash
-cd ~/domains/daraizcosmeticos.com.br
+cd ~/domains/kaizencosmeticos.com
 ```
 ```bash
 mkdir loja
@@ -90,7 +90,7 @@ rode `clear` em seguida). Pode ser repetido sem estragar nada.
 ## 3. Apontar o site para a loja
 
 ```bash
-cd ~/domains/daraizcosmeticos.com.br
+cd ~/domains/kaizencosmeticos.com
 ```
 ```bash
 mv public_html public_html_antigo
@@ -105,31 +105,31 @@ hPanel → **Avançado → Cron Jobs** → “a cada minuto” (`* * * * *`), co
 o mesmo que aparece no prompt, ex.: `u123456789`):
 
 ```
-/opt/alt/php83/usr/bin/php /home/SEU_USUARIO/domains/daraizcosmeticos.com.br/loja/artisan schedule:run
+/opt/alt/php83/usr/bin/php /home/SEU_USUARIO/domains/kaizencosmeticos.com/loja/artisan schedule:run
 ```
 
 Sem o cron: PIX vencido não devolve o estoque, lembretes não saem e eventos não chegam ao Meta.
 
-## 5. Configurar no admin (`https://daraizcosmeticos.com.br/admin`)
+## 5. Configurar no admin (`https://kaizencosmeticos.com/admin`)
 
 1. Ative a **verificação em duas etapas** (o admin exige).
 2. **Configurações da loja**:
    - Dados da loja: razão social, CNPJ, WhatsApp (aparece no topo, rodapé e botão de dúvidas), endereço, Instagram.
    - Pagamentos — Nixfy: chaves, segredo do webhook e o **POSTBACK_SECRET_KEY**. Na Nixfy, webhook para
-     `https://daraizcosmeticos.com.br/webhooks/nixfy`.
-   - E-mails (Resend): chave + remetente `financeiro@daraizcosmeticos.com.br`.
-   - Meta / Google / TikTok / UTMify: IDs e tokens da Raiz (nada vem preenchido).
+     `https://kaizencosmeticos.com/webhooks/nixfy`.
+   - E-mails (Resend): chave + remetente `financeiro@kaizencosmeticos.com`.
+   - Meta / Google / TikTok / UTMify: IDs e tokens da Kaizen (nada vem preenchido).
 3. **Catálogo → Estoque**: ajuste o estoque real (o catálogo entra com **1000 unidades por produto** só como ponto de partida).
 4. **Catálogo → Produtos**: confira os preços (vieram da Evora; o PIX dá 10% a mais de desconto).
 5. **Configurações → Frete**: “Frete Grátis” (10 a 20 dias úteis) ativo; “Entrega Expressa” desligada — ligue e ponha preço se quiser oferecer.
-6. **Saúde da loja** toda verde e uma compra real no PIX e no cartão (cupom de teste: `RAIZ10`).
+6. **Saúde da loja** toda verde e uma compra real no PIX e no cartão (cupom de teste: `KAIZEN10`).
 
 ## 6. Domínio, SSL e catálogo de anúncios
 
 - SSL grátis no hPanel (Segurança → SSL) depois que o DNS propagar.
-- Meta: verificar domínio e criar catálogo com o feed `https://daraizcosmeticos.com.br/feeds/produtos.xml`
+- Meta: verificar domínio e criar catálogo com o feed `https://kaizencosmeticos.com/feeds/produtos.xml`
   (já sai um campo por linha — o erro de “linha maior que 5 MB” da Aurea está corrigido).
-- Google Merchant: mesmo feed. Search Console: `https://daraizcosmeticos.com.br/sitemap.xml`.
+- Google Merchant: mesmo feed. Search Console: `https://kaizencosmeticos.com/sitemap.xml`.
 
 ## 7. Atualizações futuras
 
@@ -138,7 +138,7 @@ Sem o cron: PIX vencido não devolve o estoque, lembretes não saem e eventos n�
 
 **Com SSH (versão nova inteira):** envie o `loja-*.zip` novo, extraia por cima da pasta `loja` e rode:
 ```bash
-cd ~/domains/daraizcosmeticos.com.br/loja
+cd ~/domains/kaizencosmeticos.com/loja
 ```
 ```bash
 bash deploy.sh

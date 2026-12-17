@@ -41,7 +41,7 @@ class ProductVariant extends Model
         });
     }
 
-    /** SKU público da loja: iniciais do nome da loja + id (ex.: Raiz Cosméticos → RC-00123) */
+    /** SKU público da loja: iniciais do nome da loja + id (ex.: Kaizen Cosméticos → KC-00123) */
     public static function publicSku(int $id): string
     {
         $name = \Illuminate\Support\Str::ascii(trim((string) setting('store.name', 'Loja')));

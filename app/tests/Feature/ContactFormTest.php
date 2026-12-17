@@ -23,7 +23,7 @@ class ContactFormTest extends TestCase
         $this->get('/policies/contact-information')->assertOk()
             ->assertSee('Envie sua mensagem')
             ->assertSee('Nosso endereço')
-            ->assertSee('Rua Obi, 96')
+            ->assertSee('Rua Pública 06, 10')
             ->assertDontSee('Endereço administrativo');
     }
 

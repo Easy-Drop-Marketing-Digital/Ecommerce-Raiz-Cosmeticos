@@ -1,4 +1,4 @@
-# Raiz Cosméticos — identidade visual
+# Kaizen Cosméticos — identidade visual
 
 ## Cores (as mesmas do print enviado pelo cliente)
 
@@ -6,7 +6,7 @@
 |---|---|---|
 | Vinho escuro | `#4A202A` | logo, textos, faixa do topo, botões escuros |
 | Vinho | `#76172C` | selo "Economize", destaque da logo, hover |
-| Rosa Raiz | `#D33464` | botão principal, links, contador do carrinho |
+| Rosa | `#D33464` | botão principal, links, contador do carrinho |
 | Rosé claro | `#F1DFDD` | rodapé, fundos suaves, texto sobre fundo escuro |
 | Rosé fundo | `#F7EEED` | blocos de fundo |
 | Borda | `#E8CDD5` | linhas e bordas |
@@ -19,10 +19,10 @@ inclusive para logotipo. A loja carrega as fontes sozinha (bunny fonts), não pr
 
 | Arquivo | Uso |
 |---|---|
-| `logo-raiz.png` | Logo principal "RAIZ COSMÉTICOS" (fundo claro): loja, checkout, e-mails, documentos |
-| `logo-raiz-clara.png` | Versão clara para fundos escuros |
-| `logo-raiz-sem-slogan.png` | Só "RAIZ" |
-| `simbolo-*.png` | Símbolo "R" (16 a 512 px): ícones, etiqueta, app |
+| `logo-kaizen.png` | Logo principal "KAIZEN COSMÉTICOS" (fundo claro): loja, checkout, e-mails, documentos |
+| `logo-kaizen-clara.png` | Versão clara para fundos escuros |
+| `logo-kaizen-sem-slogan.png` | Só "KAIZEN" |
+| `simbolo-*.png` | Símbolo "K" (16 a 512 px): ícones, etiqueta, app |
 | `favicon.ico`, `apple-touch-icon.png` | Ícone da aba do navegador e do celular |
 | `perfil-redes-500.png` | Foto de perfil do Instagram/Facebook/WhatsApp |
 | `compartilhamento-1200x630.png` | Imagem que aparece ao compartilhar o link no WhatsApp/Facebook |

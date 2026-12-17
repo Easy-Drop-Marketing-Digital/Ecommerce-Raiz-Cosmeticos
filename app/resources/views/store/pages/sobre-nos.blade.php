@@ -4,16 +4,16 @@
 --}}
 @php
     $empresa = [
-        'razao' => 'FL - Comércio de Cosméticos e Perfumaria Ltda',
-        'cnpj' => '08.038.966/0001-20',
-        'fundacao' => \Illuminate\Support\Carbon::create(2006, 5, 26),
-        'gestor' => 'Flávio Wires da Costa',
-        'endereco' => 'Rua Obi, 96 – Betânia',
-        'cidade' => 'Belo Horizonte – MG',
-        'cep' => '30590-330',
+        'razao' => 'Kaizen Comércio de Cosméticos Ltda',
+        'cnpj' => '10.935.497/0001-93',
+        'fundacao' => \Illuminate\Support\Carbon::create(2009, 7, 2),
+        'gestor' => 'Everton de Araujo Ferreira',
+        'endereco' => 'Rua Pública 06, 10 – Cohab Anil I',
+        'cidade' => 'São Luís – MA',
+        'cep' => '65050-110',
     ];
     $anos = (int) $empresa['fundacao']->diffInYears(now());
-    $mapa = 'https://www.google.com/maps/search/?api=1&query='.urlencode('Rua Obi, 96, Betânia, Belo Horizonte - MG, 30590-330');
+    $mapa = 'https://www.google.com/maps/search/?api=1&query='.urlencode('Rua Pública 06, 10, Cohab Anil I, São Luís - MA, 65050-110');
     $foto = img_url('home/raiz-loja-interna-w1800.webp', 1800);
     $email = setting('store.email');
     $valores = [
@@ -33,8 +33,8 @@
         <div class="ab-hero__shade"></div>
         <div class="page-width ab-hero__text">
             <p class="ab__eyebrow ab__eyebrow--light">Sobre nós</p>
-            <h1>Cuidado que começa na raiz</h1>
-            <p>Há {{ $anos }} anos em Belo Horizonte, levando dermocosméticos e skincare originais a quem cuida da pele com seriedade.</p>
+            <h1>Sua pele, melhor a cada dia</h1>
+            <p>Há {{ $anos }} anos em São Luís, levando dermocosméticos e skincare originais a quem cuida da pele com seriedade.</p>
         </div>
     </section>
 
@@ -44,7 +44,7 @@
             <div><b>{{ $empresa['fundacao']->year }}</b><span>ano de fundação</span></div>
             <div><b>{{ $anos }} anos</b><span>de mercado</span></div>
             <div><b>100%</b><span>produtos originais</span></div>
-            <div><b>BH · MG</b><span>envio para todo o Brasil</span></div>
+            <div><b>São Luís · MA</b><span>envio para todo o Brasil</span></div>
         </div>
     </section>
 
@@ -53,7 +53,7 @@
         <div class="page-width ab-story">
             <div>
                 <p class="ab__eyebrow">Nossa história</p>
-                <h2 class="ab__h">De Belo Horizonte para todo o Brasil</h2>
+                <h2 class="ab__h">De São Luís para todo o Brasil</h2>
             </div>
             <div class="rte ab-story__text">{!! $page->renderedContent() !!}</div>
         </div>

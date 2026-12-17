@@ -109,7 +109,7 @@ class RebrandTest extends TestCase
         $p = Product::create(['title' => 'Blusa', 'slug' => 'blusa-'.uniqid(), 'status' => 'active']);
         $v = $p->variants()->create(['title' => 'P', 'price' => 5000, 'stock' => 1]);
 
-        $this->assertMatchesRegularExpression('/^RC-\d{5}$/', $v->fresh()->sku);
+        $this->assertMatchesRegularExpression('/^KC-\d{5}$/', $v->fresh()->sku);
     }
 
     public function test_storefront_pages_and_feed_carry_only_the_new_brand(): void
@@ -126,7 +126,7 @@ class RebrandTest extends TestCase
             $this->assertStringNotContainsStringIgnoringCase('aurea', $html, "$url menciona a Aurea Santz");
             $this->assertStringNotContainsStringIgnoringCase('forfit', $html, "$url menciona a ForFit");
             $this->assertStringNotContainsStringIgnoringCase('evora', $html, "$url menciona a Evora");
-            $this->assertStringContainsString('Raiz Cosméticos', $html, "$url sem o nome da loja");
+            $this->assertStringContainsString('Kaizen Cosméticos', $html, "$url sem o nome da loja");
         }
         $feed = Storage::disk('local')->get(\App\Services\Tracking\ProductFeed::PATH);
         $this->assertStringNotContainsStringIgnoringCase($this->old, $feed);

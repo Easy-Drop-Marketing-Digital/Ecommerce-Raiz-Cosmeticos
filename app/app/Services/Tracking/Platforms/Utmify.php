@@ -49,7 +49,7 @@ class Utmify implements Platform
 
         return [
             'orderId' => (string) $o->number,
-            'platform' => \Illuminate\Support\Str::studly((string) setting('store.name')), // nome da loja (ex.: RaizCosmeticos)
+            'platform' => \Illuminate\Support\Str::studly((string) setting('store.name')), // nome da loja (ex.: KaizenCosmeticos)
             'paymentMethod' => $o->payment_method === 'pix' ? 'pix' : 'credit_card',
             'status' => $status,
             'createdAt' => $utc($o->created_at),
